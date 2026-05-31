@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffedf5" />
+  <title>给你造出来的飞机大炮</title>
+  <style>
+    :root {
+      --sky-top: #7fd3ff;
+      --sky-bottom: #ffe6ef;
+      --pink: #ff6f9f;
+      --deep-pink: #e84f86;
+      --gold: #ffd36a;
+      --ink: #423047;
+      --white: #fffafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      width: 122px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      filter: drop-shadow(0 10px 18px rgba(87, 112, 145, 0.14));
+      animation: drift 22s linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .cloud::before {
+      width: 58px;
+      height: 58px;
+      left: 18px;
+      top: -27px;
+    }
+
+    .cloud::after {
+      width: 72px;
+      height: 72px;
+      right: 17px;
+      top: -39px;
+    }
+
+    .cloud-1 {
+      left: -150px;
+      top: 12vh;
+    }
+
+    .cloud-2 {
+      left: -240px;
+      top: 30vh;
+      transform: scale(0.8);
+      animation-delay: -9s;
+    }
+
+    .cloud-3 {
+      left: -190px;
+      top: 55vh;
+      transform: scale(1.15);
+      animation-delay: -15s;
+    }
+
+    @keyframes drift {
+      from {
+        translate: -10vw 0;
+      }
+      to {
+        translate: 120vw 0;
+      }
+    }
+
+    .sun {
+      position: absolute;
+      right: 9vw;
+      top: 8vh;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff2a3 0 34%, #ffd66d 35% 100%);
+      box-shadow: 0 0 55px rgba(255, 214, 109, 0.8);
+    }
+
+    .ground {
+      position: absolute;
+      left: -5vw;
+      right: -5vw;
+      bottom: -8vh;
+      height: 26vh;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, #83d799, #56b56f);
+    }
+
+    .plane-wrap {
+      position: absolute;
+      top: 22vh;
+      left: -340px;
+      width: 310px;
+      height: 120px;
+      animation: planeFly 8s ease-in-out 0.6s both;
+    }
+
+    .plane {
+      position: absolute;
+      left: 0;
+      top: 20px;
+      width: 150px;
+      height: 44px;
+      border-radius: 60% 18% 18% 60%;
+      background: linear-gradient(90deg, #ffffff, #dbeafe);
+      box-shadow: 0 11px 20px rgba(49, 75, 111, 0.18);
+    }
+
+    .plane::before {
+      content: "";
+      position: absolute;
+      left: 52px;
+      top: -36px;
+      border-left: 22px solid transparent;
+      border-right: 18px solid transparent;
+      border-bottom: 52px solid #ff9fbd;
+      transform: rotate(8deg);
+      transform-origin: bottom center;
+    }
+
+    .plane::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: 12px;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-left: 32px solid #ffffff;
+    }
+
+    .window {
+      position: absolute;
+      top: 12px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #78c7ff;
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.8);
+    }
+
+    .window.one {
+      left: 28px;
+    }
+
+    .window.two {
+      left: 54px;
+    }
+
+    .window.three {
+      left: 80px;
+    }
+
+    .banner-line {
+      position: absolute;
+      left: 145px;
+      top: 41px;
+      width: 52px;
+      height: 2px;
+      background: rgba(66, 48, 71, 0.42);
+    }
+
+    .banner {
+      position: absolute;
+      left: 192px;
+      top: 10px;
+      width: 122px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 17px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--pink), #ff9e6e);
+      box-shadow: 0 12px 24px rgba(232, 79, 134, 0.26);
+      animation: wave 1.6s ease-in-out infinite;
+    }
+
+    @keyframes planeFly {
+      0% {
+        transform: translateX(0) rotate(-5deg);
+      }
+      52% {
+        transform: translateX(calc(100vw + 20px)) rotate(3deg);
+      }
+      100% {
+        transform: translateX(calc(100vw + 390px)) rotate(3deg);
+      }
+    }
+
+    @keyframes wave {
+      0%,
+      100% {
+        transform: rotate(-2deg) translateY(0);
+      }
+      50% {
+        transform: rotate(2deg) translateY(5px);
+      }
+    }
+
+    .cannon {
+      position: absolute;
+      left: 9vw;
+      bottom: 13vh;
+      width: 180px;
+      height: 120px;
+      transform-origin: 48px 92px;
+      animation: cannonShake 0.45s ease-in-out 4.25s 3;
+    }
+
+    .barrel {
+      position: absolute;
+      left: 58px;
+      top: 20px;
+      width: 132px;
+      height: 44px;
+      border-radius: 10px 28px 28px 10px;
+      background: linear-gradient(180deg, #7d6b92, #463758);
+      transform: rotate(-25deg);
+      transform-origin: 13px 22px;
+      box-shadow: inset 0 7px 10px rgba(255, 255, 255, 0.14);
+    }
+
+    .body {
+      position: absolute;
+      left: 18px;
+      top: 58px;
+      width: 86px;
+      height: 54px;
+      border-radius: 22px 22px 15px 15px;
+      background: linear-gradient(180deg, #6f5c83, #493a5a);
+    }
+
+    .wheel {
+      position: absolute;
+      bottom: 0;
+      width: 46px;
+      height: 46px;
+      border: 8px solid #493a5a;
+      border-radius: 50%;
+      background: #ffd36a;
+    }
+
+    .wheel.left {
+      left: 12px;
+    }
+
+    .wheel.right {
+      left: 70px;
+    }
+
+    @keyframes cannonShake {
+      0%,
+      100% {
+        transform: translateX(0) rotate(0);
+      }
+      45% {
+        transform: translateX(-7px) rotate(-2deg);
+      }
+    }
+
+    .shot {
+      position: absolute;
+      left: 205px;
+      bottom: 210px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      opacity: 0;
+      background: var(--gold);
+      box-shadow: 0 0 24px rgba(255, 211, 106, 0.95);
+      animation: shoot 1.35s cubic-bezier(0.16, 0.78, 0.34, 1) 4.25s forwards;
+    }
+
+    @keyframes shoot {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6);
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(42vw, -36vh) scale(1.8);
+      }
+    }
+
+    .burst {
+      position: absolute;
+      left: 55vw;
+      top: 28vh;
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      animation: burstShow 0.25s ease 5.35s forwards;
+    }
+
+    .spark {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink);
+      transform: rotate(var(--angle)) translateY(0);
+      animation: sparkle 1.5s ease-out 5.35s forwards;
+    }
+
+    .spark:nth-child(2n) {
+      background: var(--gold);
+    }
+
+    .spark:nth-child(3n) {
+      background: #8bdcff;
+    }
+
+    @keyframes burstShow {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes sparkle {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translateY(0) scale(0.2);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translateY(-118px) scale(1);
+      }
+    }
+
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      opacity: 0;
+      background: var(--deep-pink);
+      transform: rotate(45deg);
+      animation: floatHeart 3.6s ease-in-out forwards;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before {
+      left: -9px;
+      top: 0;
+    }
+
+    .heart::after {
+      left: 0;
+      top: -9px;
+    }
+
+    .heart.h1 {
+      left: 56vw;
+      top: 34vh;
+      animation-delay: 5.45s;
+    }
+
+    .heart.h2 {
+      left: 64vw;
+      top: 38vh;
+      animation-delay: 5.7s;
+      transform: rotate(45deg) scale(0.8);
+    }
+
+    .heart.h3 {
+      left: 48vw;
+      top: 41vh;
+      animation-delay: 5.95s;
+      transform: rotate(45deg) scale(1.15);
+    }
+
+    .heart.h4 {
+      left: 71vw;
+      top: 31vh;
+      animation-delay: 6.2s;
+      transform: rotate(45deg) scale(0.7);
+    }
+
+    @keyframes floatHeart {
+      0% {
+        opacity: 0;
+        translate: 0 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        translate: 0 -180px;
+      }
+    }
+
+    .card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(88vw, 520px);
+      padding: 26px 24px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 28px;
+      text-align: center;
+      background: rgba(255, 250, 252, 0.78);
+      box-shadow: 0 22px 55px rgba(116, 77, 112, 0.2);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(0.94);
+      animation: cardIn 0.9s ease 6.55s forwards;
+    }
+
+    .card h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 8vw, 46px);
+      line-height: 1.08;
+      color: var(--deep-pink);
+    }
+
+    .card p {
+      margin: 10px 0;
+      font-size: clamp(16px, 4.5vw, 22px);
+      line-height: 1.65;
+      font-weight: 650;
+    }
+
+    .small {
+      color: #6f5a73;
+      font-size: clamp(14px, 3.8vw, 18px);
+      font-weight: 500;
+    }
+
+    .replay {
+      margin-top: 18px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      color: #ffffff;
+      font: inherit;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--pink), #ff9e6e);
+      box-shadow: 0 11px 22px rgba(232, 79, 134, 0.28);
+      cursor: pointer;
+    }
+
+    @keyframes cardIn {
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .hint {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      width: min(86vw, 420px);
+      transform: translateX(-50%);
+      text-align: center;
+      color: rgba(66, 48, 71, 0.74);
+      font-size: 13px;
+    }
+
+    @media (max-width: 560px) {
+      .sun {
+        right: 7vw;
+        width: 64px;
+        height: 64px;
+      }
+
+      .plane-wrap {
+        top: 18vh;
+        transform: scale(0.84);
+      }
+
+      .cannon {
+        left: 2vw;
+        bottom: 12vh;
+        transform: scale(0.8);
+      }
+
+      .shot {
+        left: 144px;
+        bottom: 182px;
+      }
+    }
+
+    .stage {
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 16% 15%, rgba(255, 255, 255, 0.72) 0 2px, transparent 3px),
+        radial-gradient(circle at 76% 22%, rgba(255, 255, 255, 0.62) 0 2px, transparent 3px),
+        radial-gradient(circle at 48% 8%, rgba(255, 255, 255, 0.52) 0 1px, transparent 2px),
+        linear-gradient(180deg, #79cdfc 0%, #ffddea 76%, #ffeef5 100%);
+    }
+
+    .sun,
+    .cloud,
+    .plane-wrap,
+    .cannon,
+    .shot,
+    .burst,
+    .heart,
+    .card,
+    .hint {
+      z-index: 2;
+    }
+
+    .ground {
+      z-index: 1;
+      box-shadow: inset 0 18px 34px rgba(255, 255, 255, 0.22);
+    }
+
+    .opening {
+      position: absolute;
+      left: 50%;
+      top: 9vh;
+      z-index: 3;
+      width: min(86vw, 440px);
+      padding: 15px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 22px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.68);
+      box-shadow: 0 16px 34px rgba(89, 77, 116, 0.14);
+      backdrop-filter: blur(10px);
+      transform: translateX(-50%);
+      animation: introOut 3.25s ease both;
+    }
+
+    .opening .tag {
+      display: inline-block;
+      margin-bottom: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff6f9f, #ff9e6e);
+    }
+
+    .opening strong {
+      display: block;
+      font-size: clamp(21px, 6vw, 34px);
+      line-height: 1.2;
+      color: #e84f86;
+    }
+
+    .opening span:last-child {
+      display: block;
+      margin-top: 7px;
+      color: #6f5a73;
+      font-weight: 650;
+    }
+
+    @keyframes introOut {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 18px) scale(0.94);
+      }
+      18%,
+      72% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -24px) scale(0.96);
+      }
+    }
+
+    .plane-wrap {
+      animation-delay: 2.25s;
+    }
+
+    .banner {
+      width: 132px;
+      letter-spacing: 1px;
+    }
+
+    .cannon {
+      animation-delay: 5.25s;
+    }
+
+    .shot {
+      animation-delay: 5.25s;
+    }
+
+    .burst {
+      animation-delay: 6.35s;
+    }
+
+    .spark {
+      animation-delay: 6.35s;
+    }
+
+    .heart.h1 {
+      animation-delay: 6.45s;
+    }
+
+    .heart.h2 {
+      animation-delay: 6.65s;
+    }
+
+    .heart.h3 {
+      animation-delay: 6.85s;
+    }
+
+    .heart.h4 {
+      animation-delay: 7.05s;
+    }
+
+    .ribbon {
+      position: absolute;
+      z-index: 2;
+      left: 55vw;
+      top: 28vh;
+      width: 9px;
+      height: 28px;
+      border-radius: 999px;
+      opacity: 0;
+      background: var(--color);
+      transform: rotate(var(--rotate));
+      animation: ribbonFall 3.4s ease-out var(--delay) forwards;
+    }
+
+    @keyframes ribbonFall {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(var(--rotate)) scale(0.3);
+      }
+      12% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), 46vh) rotate(calc(var(--rotate) + 280deg)) scale(1);
+      }
+    }
+
+    .card {
+      z-index: 4;
+      animation-delay: 7.65s;
+    }
+
+    .card::before {
+      content: "诚意报告";
+      position: absolute;
+      left: 50%;
+      top: -18px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff6f9f, #ff9e6e);
+      box-shadow: 0 10px 20px rgba(232, 79, 134, 0.24);
+      transform: translateX(-50%);
+    }
+
+    .card h1 {
+      margin-top: 8px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .replay,
+    .forgive {
+      margin-top: 0;
+      min-width: 132px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .forgive {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      color: #ffffff;
+      font: inherit;
+      font-weight: 900;
+      background: linear-gradient(135deg, #7bcfff, #8b7cff);
+      box-shadow: 0 11px 22px rgba(84, 125, 214, 0.25);
+      cursor: pointer;
+    }
+
+    .replay:active,
+    .forgive:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 6px 14px rgba(116, 77, 112, 0.18);
+    }
+
+    .reply {
+      min-height: 24px;
+      margin-top: 12px;
+      color: #e84f86;
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .bonus-shot {
+      position: absolute;
+      z-index: 3;
+      left: 205px;
+      bottom: 210px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      opacity: 0;
+      background: radial-gradient(circle, #ffffff 0 30%, #ffd36a 31% 100%);
+      box-shadow: 0 0 34px rgba(255, 211, 106, 0.98);
+    }
+
+    .stage.salute .cannon {
+      animation: cannonShake 0.45s ease-in-out 0s 3;
+    }
+
+    .stage.salute .bonus-shot {
+      animation: shoot 1.25s cubic-bezier(0.16, 0.78, 0.34, 1) forwards;
+    }
+
+    .stage.salute .bonus-burst .spark {
+      animation: sparkle 1.4s ease-out forwards;
+    }
+
+    .bonus-burst {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      z-index: 6;
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .stage.salute .bonus-burst {
+      animation: burstShow 0.2s ease 1.05s forwards;
+    }
+
+    .stage.salute .card {
+      animation: cardDuck 2.35s ease forwards;
+    }
+
+    .stage.forgiven .card {
+      pointer-events: none;
+      animation: cardLeave 0.72s ease forwards;
+    }
+
+    @keyframes cardDuck {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      18%,
+      72% {
+        opacity: 0;
+        transform: translate(-50%, 18%) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes cardLeave {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, 24%) scale(0.9);
+      }
+    }
+
+    .bonus-burst .spark {
+      opacity: 0;
+      animation: none;
+    }
+
+    .click-spark {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      opacity: 0;
+      background: var(--color);
+      box-shadow: 0 0 22px var(--color);
+      transform: rotate(var(--angle)) translateY(0) scale(0.3);
+    }
+
+    .stage.salute .click-spark {
+      animation: frontSpark 1.65s ease-out var(--delay) forwards;
+    }
+
+    @keyframes frontSpark {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translateY(0) scale(0.2);
+      }
+      14% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translateY(calc(var(--distance) * -1)) scale(1.35);
+      }
+    }
+
+    .shockwave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255, 255, 255, 0.96);
+      border-radius: 50%;
+      opacity: 0;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.9), inset 0 0 18px rgba(255, 211, 106, 0.6);
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+
+    .shockwave.two {
+      border-color: rgba(255, 111, 159, 0.78);
+      animation-delay: 1.03s;
+    }
+
+    .stage.salute .shockwave {
+      animation: shockwave 1.1s ease-out 0.86s forwards;
+    }
+
+    .stage.salute .shockwave.two {
+      animation-delay: 1.02s;
+    }
+
+    @keyframes shockwave {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.25);
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(7.5);
+      }
+    }
+
+    .boom-ribbon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 10px;
+      height: 44px;
+      border-radius: 999px;
+      opacity: 0;
+      background: var(--color);
+      box-shadow: 0 0 16px var(--color);
+      transform: rotate(var(--angle)) translateY(0);
+    }
+
+    .stage.salute .boom-ribbon {
+      animation: bigRibbon 1.95s ease-out var(--delay) forwards;
+    }
+
+    @keyframes bigRibbon {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translateY(0) scale(0.35);
+      }
+      12% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(calc(var(--angle) + 260deg)) translateY(calc(var(--distance) * -1)) scale(1);
+      }
+    }
+
+    .boom-heart {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--size);
+      height: var(--size);
+      opacity: 0;
+      background: #ff4f8a;
+      transform: rotate(45deg) scale(0.25);
+      filter: drop-shadow(0 0 12px rgba(255, 79, 138, 0.7));
+    }
+
+    .boom-heart::before,
+    .boom-heart::after {
+      content: "";
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .boom-heart::before {
+      left: calc(var(--size) / -2);
+      top: 0;
+    }
+
+    .boom-heart::after {
+      left: 0;
+      top: calc(var(--size) / -2);
+    }
+
+    .stage.salute .boom-heart {
+      animation: bigHeart 1.9s ease-out var(--delay) forwards;
+    }
+
+    @keyframes bigHeart {
+      0% {
+        opacity: 0;
+        transform: rotate(45deg) translate(0, 0) scale(0.25);
+      }
+      14% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(45deg) translate(var(--x), var(--y)) scale(1.18);
+      }
+    }
+
+    .boom-word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      min-width: 260px;
+      opacity: 0;
+      text-align: center;
+      font-weight: 950;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 rgba(232, 79, 134, 0.72),
+        0 0 18px rgba(255, 111, 159, 0.95),
+        0 0 34px rgba(255, 211, 106, 0.9);
+      transform: translate(-50%, -50%) scale(0.45);
+    }
+
+    .boom-word.main {
+      font-size: clamp(30px, 9vw, 56px);
+    }
+
+    .boom-word.sub {
+      margin-top: 56px;
+      font-size: clamp(16px, 4.8vw, 25px);
+      color: #fff5fb;
+    }
+
+    .stage.salute .boom-word.main {
+      animation: boomWordMain 1.85s ease-out 1.05s forwards;
+    }
+
+    .stage.salute .boom-word.sub {
+      animation: boomWordSub 1.85s ease-out 1.22s forwards;
+    }
+
+    @keyframes boomWordMain {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.45) rotate(-4deg);
+      }
+      18%,
+      76% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.08) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -92%) scale(0.98) rotate(3deg);
+      }
+    }
+
+    @keyframes boomWordSub {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.72);
+      }
+      18%,
+      78% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -84%) scale(0.95);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .opening {
+        top: 7vh;
+      }
+
+      .card {
+        top: 52%;
+        width: min(90vw, 420px);
+        padding: 24px 18px 20px;
+      }
+
+      .bonus-shot {
+        left: 144px;
+        bottom: 182px;
+      }
+
+      .hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="飞机大炮道歉小程序">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+
+    <section class="opening" aria-live="polite">
+      <span class="tag">领导息怒</span>
+      <strong>听说你要飞机大炮？</strong>
+      <span>我不会真的造，但我会认真哄你开心。</span>
+    </section>
+
+    <div class="plane-wrap" aria-hidden="true">
+      <div class="plane">
+        <span class="window one"></span>
+        <span class="window two"></span>
+        <span class="window three"></span>
+      </div>
+      <div class="banner-line"></div>
+      <div class="banner">安排上了</div>
+    </div>
+
+    <div class="cannon" aria-hidden="true">
+      <div class="barrel"></div>
+      <div class="body"></div>
+      <div class="wheel left"></div>
+      <div class="wheel right"></div>
+    </div>
+
+    <div class="shot" aria-hidden="true"></div>
+
+    <div class="burst" aria-hidden="true">
+      <span class="spark" style="--angle: 0deg"></span>
+      <span class="spark" style="--angle: 30deg"></span>
+      <span class="spark" style="--angle: 60deg"></span>
+      <span class="spark" style="--angle: 90deg"></span>
+      <span class="spark" style="--angle: 120deg"></span>
+      <span class="spark" style="--angle: 150deg"></span>
+      <span class="spark" style="--angle: 180deg"></span>
+      <span class="spark" style="--angle: 210deg"></span>
+      <span class="spark" style="--angle: 240deg"></span>
+      <span class="spark" style="--angle: 270deg"></span>
+      <span class="spark" style="--angle: 300deg"></span>
+      <span class="spark" style="--angle: 330deg"></span>
+    </div>
+
+    <div class="heart h1" aria-hidden="true"></div>
+    <div class="heart h2" aria-hidden="true"></div>
+    <div class="heart h3" aria-hidden="true"></div>
+    <div class="heart h4" aria-hidden="true"></div>
+
+    <span class="ribbon" style="--color: #ff6f9f; --rotate: 18deg; --delay: 6.35s; --x: -40vw"></span>
+    <span class="ribbon" style="--color: #ffd36a; --rotate: -24deg; --delay: 6.45s; --x: -22vw"></span>
+    <span class="ribbon" style="--color: #8bdcff; --rotate: 46deg; --delay: 6.55s; --x: 2vw"></span>
+    <span class="ribbon" style="--color: #ff9e6e; --rotate: -52deg; --delay: 6.62s; --x: 22vw"></span>
+    <span class="ribbon" style="--color: #b98cff; --rotate: 12deg; --delay: 6.72s; --x: 38vw"></span>
+
+    <div class="bonus-shot" aria-hidden="true"></div>
+    <div class="bonus-burst" aria-hidden="true">
+      <span class="shockwave"></span>
+      <span class="shockwave two"></span>
+      <span class="spark" style="--angle: 0deg"></span>
+      <span class="spark" style="--angle: 45deg"></span>
+      <span class="spark" style="--angle: 90deg"></span>
+      <span class="spark" style="--angle: 135deg"></span>
+      <span class="spark" style="--angle: 180deg"></span>
+      <span class="spark" style="--angle: 225deg"></span>
+      <span class="spark" style="--angle: 270deg"></span>
+      <span class="spark" style="--angle: 315deg"></span>
+      <span class="click-spark" style="--angle: 0deg; --color: #ff6f9f; --size: 16px; --distance: 230px; --delay: 0.92s"></span>
+      <span class="click-spark" style="--angle: 24deg; --color: #ffd36a; --size: 13px; --distance: 205px; --delay: 0.96s"></span>
+      <span class="click-spark" style="--angle: 48deg; --color: #8bdcff; --size: 17px; --distance: 242px; --delay: 0.9s"></span>
+      <span class="click-spark" style="--angle: 72deg; --color: #ff9e6e; --size: 12px; --distance: 210px; --delay: 0.98s"></span>
+      <span class="click-spark" style="--angle: 96deg; --color: #b98cff; --size: 18px; --distance: 250px; --delay: 0.92s"></span>
+      <span class="click-spark" style="--angle: 120deg; --color: #ff6f9f; --size: 13px; --distance: 220px; --delay: 1s"></span>
+      <span class="click-spark" style="--angle: 144deg; --color: #ffd36a; --size: 16px; --distance: 238px; --delay: 0.94s"></span>
+      <span class="click-spark" style="--angle: 168deg; --color: #8bdcff; --size: 12px; --distance: 208px; --delay: 0.98s"></span>
+      <span class="click-spark" style="--angle: 192deg; --color: #ff9e6e; --size: 17px; --distance: 246px; --delay: 0.9s"></span>
+      <span class="click-spark" style="--angle: 216deg; --color: #b98cff; --size: 14px; --distance: 218px; --delay: 1.02s"></span>
+      <span class="click-spark" style="--angle: 240deg; --color: #ff6f9f; --size: 18px; --distance: 255px; --delay: 0.95s"></span>
+      <span class="click-spark" style="--angle: 264deg; --color: #ffd36a; --size: 13px; --distance: 212px; --delay: 1s"></span>
+      <span class="click-spark" style="--angle: 288deg; --color: #8bdcff; --size: 16px; --distance: 235px; --delay: 0.93s"></span>
+      <span class="click-spark" style="--angle: 312deg; --color: #ff9e6e; --size: 12px; --distance: 214px; --delay: 0.99s"></span>
+      <span class="click-spark" style="--angle: 336deg; --color: #b98cff; --size: 17px; --distance: 248px; --delay: 0.91s"></span>
+      <span class="boom-ribbon" style="--angle: 18deg; --color: #ff6f9f; --distance: 210px; --delay: 1.02s"></span>
+      <span class="boom-ribbon" style="--angle: 74deg; --color: #ffd36a; --distance: 235px; --delay: 1.08s"></span>
+      <span class="boom-ribbon" style="--angle: 138deg; --color: #8bdcff; --distance: 218px; --delay: 1.04s"></span>
+      <span class="boom-ribbon" style="--angle: 204deg; --color: #ff9e6e; --distance: 242px; --delay: 1.1s"></span>
+      <span class="boom-ribbon" style="--angle: 286deg; --color: #b98cff; --distance: 225px; --delay: 1.06s"></span>
+      <span class="boom-heart" style="--size: 22px; --x: -145px; --y: -105px; --delay: 1.05s"></span>
+      <span class="boom-heart" style="--size: 18px; --x: 124px; --y: -132px; --delay: 1.16s"></span>
+      <span class="boom-heart" style="--size: 25px; --x: 62px; --y: -172px; --delay: 1.09s"></span>
+      <span class="boom-heart" style="--size: 16px; --x: -96px; --y: -184px; --delay: 1.22s"></span>
+      <span class="boom-word main" id="boomMain">请原谅我</span>
+      <span class="boom-word sub" id="boomSub">这发是认真道歉弹</span>
+    </div>
+
+    <section class="card">
+      <h1>飞机大炮造好了</h1>
+      <p>我把飞机和大炮都安排上了，<br />只想换你一点点开心。</p>
+      <p>今天让你不开心，是我不好。<br />别生气了，好不好？</p>
+      <p class="small">以后我会多听你说话，也会认真把你放在心上。</p>
+      <div class="action-row">
+        <button class="forgive" type="button" id="forgiveBtn">原谅他一次</button>
+        <button class="replay" type="button" id="saluteBtn">再轰他一炮</button>
+      </div>
+      <div class="reply" id="replyText" aria-live="polite"></div>
+    </section>
+
+    <div class="ground"></div>
+    <div class="hint">微信里点开链接就能看，建议发布到 GitHub Pages 后发送链接。</div>
+  </main>
+  <script>
+    const stage = document.querySelector(".stage");
+    const saluteBtn = document.getElementById("saluteBtn");
+    const forgiveBtn = document.getElementById("forgiveBtn");
+    const replyText = document.getElementById("replyText");
+    const boomMain = document.getElementById("boomMain");
+    const boomSub = document.getElementById("boomSub");
+
+    function fireAgain(message, hideCard, mainText, subText) {
+      stage.classList.remove("salute");
+      if (!hideCard) {
+        stage.classList.remove("forgiven");
+      }
+      boomMain.textContent = mainText;
+      boomSub.textContent = subText;
+      void stage.offsetWidth;
+      if (hideCard) {
+        stage.classList.add("forgiven");
+      }
+      stage.classList.add("salute");
+      replyText.textContent = message;
+    }
+
+    saluteBtn.addEventListener("click", () => {
+      fireAgain("收到，再追加一发诚意弹。", false, "请原谅我", "这发是认真道歉弹");
+    });
+
+    forgiveBtn.addEventListener("click", () => {
+      fireAgain("谢谢领导批准，我以后好好表现。", true, "谢谢你愿意原谅我");
+    });
+  </script>
+</body>
+</html>
